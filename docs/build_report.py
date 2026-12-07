@@ -26,7 +26,7 @@ DASHBOARD = (
     "https://app.prefect.cloud/account/43627c2f-e000-4952-9d09-4fefe05f9905/"
     "workspace/7051e4f9-e91a-4f2b-8c8e-38fbd28135bd/deployments"
 )
-STREAMLIT_URL = "[PASTE STREAMLIT APP URL HERE]"
+STREAMLIT_URL = "https://g21-telco-churn.streamlit.app"
 
 MEMBERS = [
     ("LOHAR NILESH CHANDRAKANT MEENA", "nileshlohar"),
