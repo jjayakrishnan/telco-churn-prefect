@@ -1,10 +1,11 @@
 """Build the Group 21 report (21.docx) from real pipeline outputs and captured API samples.
 
-Run:  python docs/build_report.py
+Run:  python docs/build_report.py [--out PATH/TO/21.docx]
 Inputs : outputs/latest/*.png, outputs/latest/metrics.json, docs/api_samples.json,
          docs/screenshots/<name>.png (optional; a placeholder box is used when missing)
-Output : 21.docx (repo root)
+Output : 21.docx in the repo root unless --out is given
 """
+import argparse
 import json
 from pathlib import Path
 
@@ -383,6 +384,8 @@ code(
     "streamlit run app/streamlit_app.py  # API view (needs the three PREFECT_* secrets)"
 )
 
-dest = ROOT / f"{GROUP}.docx"
+parser = argparse.ArgumentParser()
+parser.add_argument("--out", type=Path, default=ROOT / f"{GROUP}.docx", help="where to write the report")
+dest = parser.parse_args().out.expanduser().resolve()
 doc.save(dest)
 print("saved", dest)
