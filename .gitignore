@@ -10,3 +10,7 @@ Assignment-1.pdf
 instructions.txt
 *.docx
 ~$*
+
+# private notes and team communication: never commit
+private/
+TASK.md
