@@ -1,0 +1,33 @@
+meta {
+  name: 06 Work pools
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/work_pools/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("response shape", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  Empty for a served deployment (no work pool).
+}

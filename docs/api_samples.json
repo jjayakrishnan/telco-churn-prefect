@@ -1,0 +1,217 @@
+[
+  {
+    "name": "Health check",
+    "method": "GET",
+    "path": "/health",
+    "request_body": null,
+    "status": 200,
+    "elapsed_ms": 604,
+    "response": true,
+    "items": null
+  },
+  {
+    "name": "List flows",
+    "method": "POST",
+    "path": "/flows/filter",
+    "request_body": {
+      "limit": 10
+    },
+    "status": 200,
+    "elapsed_ms": 402,
+    "response": [
+      {
+        "id": "dc13917b-7397-4965-bcf5-a3ad41a8f014",
+        "created": "2026-12-07T16:20:12.264466Z",
+        "updated": "2026-12-07T16:20:12.264470Z",
+        "name": "telco-churn-pipeline",
+        "tags": [],
+        "labels": {},
+        "created_by": {
+          "id": "90849c8f-33e4-4644-8577-58474362b55a",
+          "type": "USER",
+          "display_value": "xi2-gault-z"
+        },
+        "updated_by": null,
+        "archived": false,
+        "archived_at": null
+      }
+    ],
+    "items": 1
+  },
+  {
+    "name": "List deployments",
+    "method": "POST",
+    "path": "/deployments/filter",
+    "request_body": {
+      "limit": 10
+    },
+    "status": 200,
+    "elapsed_ms": 421,
+    "response": [
+      {
+        "id": "d4a3b08d-6880-4493-8190-40099a10a1b4",
+        "created": "2026-12-07T16:20:12.727724Z",
+        "updated": "2026-12-07T16:20:16.555684Z",
+        "infra_overrides": {},
+        "name": "telco-churn-every-2-min",
+        "version_id": "06b16dcb-cb94-73c6-8000-601c17b2638f",
+        "version": "2358271eb433137a26a97204b604491a",
+        "version_info": {
+          "type": "prefect:simple",
+          "version": "2358271eb433137a26a97204b604491a"
+        },
+        "branch": null,
+        "root": null,
+        "base": null,
+        "description": "Ingest, pre-process and run EDA on the Telco churn dataset every 2 minutes.",
+        "flow_id": "dc13917b-7397-4965-bcf5-a3ad41a8f014",
+        "schedule": {
+          "interval": 120.0,
+          "anchor_date": "2026-12-07T16:20:12.719555Z",
+          "timezone": "UTC"
+        }
+      }
+    ],
+    "items": 1
+  },
+  {
+    "name": "Recent flow runs",
+    "method": "POST",
+    "path": "/flow_runs/filter",
+    "request_body": {
+      "limit": 10,
+      "sort": "START_TIME_DESC",
+      "flow_runs": {
+        "state": {
+          "type": {
+            "any_": [
+              "COMPLETED",
+              "FAILED",
+              "CRASHED",
+              "RUNNING"
+            ]
+          }
+        }
+      }
+    },
+    "status": 200,
+    "elapsed_ms": 405,
+    "response": [
+      {
+        "id": "06b16dcb-ce8a-7c30-8000-7732d92ba64f",
+        "created": "2026-12-07T16:20:12.983953Z",
+        "updated": "2026-12-07T16:24:22.193262Z",
+        "name": "celadon-goshawk",
+        "flow_id": "dc13917b-7397-4965-bcf5-a3ad41a8f014",
+        "flow_name": "telco-churn-pipeline",
+        "flow_version": "2358271eb433137a26a97204b604491a",
+        "state_id": "06b16ddb-1ecf-7be8-8000-f660df46e547",
+        "deployment_id": "d4a3b08d-6880-4493-8190-40099a10a1b4",
+        "deployment_version_id": "06b16dcb-cb94-73c6-8000-601c17b2638f",
+        "deployment_version_info": {
+          "type": "prefect:simple",
+          "version": "2358271eb433137a26a97204b604491a"
+        },
+        "deployment_version": "2358271eb433137a26a97204b604491a",
+        "work_queue_id": null,
+        "work_queue_name": null
+      },
+      "... (1 more)"
+    ],
+    "items": 2
+  },
+  {
+    "name": "Flow run logs",
+    "method": "POST",
+    "path": "/logs/filter",
+    "request_body": {
+      "limit": 20,
+      "sort": "TIMESTAMP_DESC",
+      "logs": {
+        "flow_run_id": {
+          "any_": [
+            "06b16dcb-ce8a-7c30-8000-7732d92ba64f"
+          ]
+        }
+      }
+    },
+    "status": 200,
+    "elapsed_ms": 454,
+    "response": [
+      {
+        "id": "01a25152-0b70-79b0-bdca-9c3bd40875f7",
+        "created": "2026-12-07T16:24:21.104964Z",
+        "updated": "2026-12-07T16:24:21.104964Z",
+        "name": "prefect.flow_runs",
+        "level": 20,
+        "message": "Finished in state Completed()",
+        "timestamp": "2026-12-07T16:24:19.541625Z",
+        "flow_run_id": "06b16dcb-ce8a-7c30-8000-7732d92ba64f",
+        "task_run_id": null,
+        "worker_id": null
+      },
+      "... (19 more)"
+    ],
+    "items": 20
+  },
+  {
+    "name": "Work pools",
+    "method": "POST",
+    "path": "/work_pools/filter",
+    "request_body": {},
+    "status": 200,
+    "elapsed_ms": 398,
+    "response": [],
+    "items": 0
+  },
+  {
+    "name": "Artifacts",
+    "method": "POST",
+    "path": "/artifacts/filter",
+    "request_body": {
+      "limit": 10
+    },
+    "status": 200,
+    "elapsed_ms": 399,
+    "response": [
+      {
+        "id": "bdac1229-a83a-4eb6-951a-656774c0da80",
+        "created": "2026-12-07T16:22:22.789561Z",
+        "updated": "2026-12-07T16:22:22.789561Z",
+        "key": "feature-importance",
+        "type": "table",
+        "description": "Top-10 random-forest feature importances",
+        "data": "[{\"feature\": \"TotalCharges\", \"importance\": 0.1835793270403899}, {\"feature\": \"MonthlyCharge...",
+        "metadata_": null,
+        "flow_run_id": "06b16dcb-ce8a-720b-8000-9a298f64026f",
+        "task_run_id": "01a25150-3bf3-7254-8a6d-c0023d607114"
+      },
+      "... (5 more)"
+    ],
+    "items": 6
+  },
+  {
+    "name": "Negative: unknown flow id",
+    "method": "GET",
+    "path": "/flows/00000000-0000-0000-0000-000000000000",
+    "request_body": null,
+    "status": 404,
+    "elapsed_ms": 409,
+    "response": {
+      "detail": "Flow not found"
+    },
+    "items": null
+  },
+  {
+    "name": "Negative: invalid API key",
+    "method": "GET",
+    "path": "/health",
+    "request_body": null,
+    "status": 401,
+    "elapsed_ms": 544,
+    "response": {
+      "detail": "Unauthorized"
+    },
+    "items": null
+  }
+]

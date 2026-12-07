@@ -1,0 +1,10 @@
+prefect>=3.0
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+seaborn
+streamlit
+requests
+python-dotenv

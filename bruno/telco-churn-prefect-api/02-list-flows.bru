@@ -1,0 +1,36 @@
+meta {
+  name: 02 List flows
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/flows/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {
+    "limit": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("response shape", function() {
+    expect(res.getBody()).to.be.an('array');
+    expect(res.getBody()[0].name).to.equal('telco-churn-pipeline');
+  });
+}
+
+docs {
+  Flows registered in the workspace.
+}

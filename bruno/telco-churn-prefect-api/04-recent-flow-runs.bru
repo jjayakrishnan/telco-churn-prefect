@@ -1,0 +1,48 @@
+meta {
+  name: 04 Recent flow runs
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/flow_runs/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {
+    "limit": 10,
+    "sort": "START_TIME_DESC",
+    "flow_runs": {
+      "state": {
+        "type": {
+          "any_": [
+            "COMPLETED",
+            "FAILED",
+            "CRASHED",
+            "RUNNING"
+          ]
+        }
+      }
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("response shape", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  Executed runs (future scheduled runs excluded).
+}

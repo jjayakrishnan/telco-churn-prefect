@@ -1,0 +1,35 @@
+meta {
+  name: 03 List deployments
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/deployments/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {
+    "limit": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("response shape", function() {
+    expect(res.getBody()[0].name).to.equal('telco-churn-every-2-min');
+  });
+}
+
+docs {
+  Deployment details including the 120-second interval schedule.
+}

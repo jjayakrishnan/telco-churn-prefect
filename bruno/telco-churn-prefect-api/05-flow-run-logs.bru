@@ -1,0 +1,43 @@
+meta {
+  name: 05 Flow run logs
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/logs/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {
+    "limit": 20,
+    "sort": "TIMESTAMP_DESC",
+    "logs": {
+      "flow_run_id": {
+        "any_": [
+          "{{flow_run_id}}"
+        ]
+      }
+    }
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("response shape", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  Set the flow_run_id variable (copy an id from request 04) before sending.
+}

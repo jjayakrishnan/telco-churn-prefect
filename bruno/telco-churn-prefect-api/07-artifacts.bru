@@ -1,0 +1,35 @@
+meta {
+  name: 07 Artifacts
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/artifacts/filter
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{api_key}}
+}
+
+body:json {
+  {
+    "limit": 10
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("response shape", function() {
+    expect(res.getBody()).to.be.an('array');
+  });
+}
+
+docs {
+  Run report and table artifacts published by the flow.
+}
