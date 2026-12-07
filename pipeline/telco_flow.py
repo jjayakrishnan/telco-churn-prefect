@@ -249,6 +249,34 @@ def eda_visualisations(df: pd.DataFrame) -> list[str]:
     return files
 
 
+@task(name="eda-churn-by-segment")
+def eda_churn_by_segment(
+    df: pd.DataFrame, columns: tuple[str, ...] = ("PaymentMethod", "InternetService")
+) -> dict:
+    logger = get_run_logger()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    churned = (df[TARGET] == "Yes").astype(int)
+    rates = {
+        col: (churned.groupby(df[col]).mean() * 100).round(2).sort_values()
+        for col in columns
+    }
+
+    fig, axes = plt.subplots(1, len(columns), figsize=(7 * len(columns), 4))
+    axes = np.atleast_1d(axes)
+    for ax, (col, rate) in zip(axes, rates.items()):
+        rate.plot.barh(ax=ax, color="#c44e52")
+        ax.set_xlabel("Churn rate (%)")
+        ax.set_title(f"Churn rate by {col}")
+        top_cat = rate.idxmax()
+        logger.info("Highest churn in %s: %s (%.1f%%)", col, top_cat, rate.max())
+    plt.tight_layout()
+    plt.savefig(OUT_DIR / "churn_by_segment.png", dpi=110)
+    plt.close(fig)
+
+    return {col: rate.to_dict() for col, rate in rates.items()}
+
+
 # --------------------------------------------------------------------------- #
 # Publish results to the Prefect Cloud dashboard
 # --------------------------------------------------------------------------- #
@@ -310,6 +338,7 @@ def telco_churn_pipeline() -> dict:
     encoded = eda_binning_encoding(prep["clean"])
     importance = eda_feature_importance(encoded)
     eda_visualisations(prep["clean"])
+    eda_churn_by_segment(prep["clean"])
     return publish_summary(prep, eda, importance, len(raw), time.perf_counter() - start)
 
 
