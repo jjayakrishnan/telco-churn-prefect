@@ -1,6 +1,6 @@
-"""Unit tests for ingestion and preprocessing (Naveen). Write the five tests from TASK.md below.
+"""Unit tests for ingestion and preprocessing (Naveen).
 
-Run:  pytest tests -q
+Run: pytest tests -q
 """
 import sys
 from pathlib import Path
@@ -27,4 +27,42 @@ def make_raw() -> pd.DataFrame:
     )
 
 
-# TODO: write your five tests here (names are in TASK.md)
+def test_blank_total_charges_are_imputed():
+    with disable_run_logger():
+        result = tf.preprocess_data.fn(make_raw())
+
+    assert result["clean"].isna().sum().sum() == 0
+
+
+def test_missing_report_before_imputation():
+    with disable_run_logger():
+        result = tf.preprocess_data.fn(make_raw())
+
+    assert result["missing_before"] == {"TotalCharges": 1}
+
+
+def test_imputed_value_is_the_median():
+    raw = make_raw()
+    expected_median = pd.to_numeric(raw["TotalCharges"], errors="coerce").median()
+
+    with disable_run_logger():
+        result = tf.preprocess_data.fn(raw)
+
+    assert result["clean"].loc[1, "TotalCharges"] == pytest.approx(expected_median)
+
+
+def test_normalised_columns_span_zero_to_one():
+    with disable_run_logger():
+        result = tf.preprocess_data.fn(make_raw())
+
+    for column in tf.NUMERIC_COLS:
+        assert result["normalized"][column].min() == pytest.approx(0.0)
+        assert result["normalized"][column].max() == pytest.approx(1.0)
+
+
+def test_ingest_rejects_tiny_dataset(tmp_path):
+    path = tmp_path / "tiny.csv"
+    make_raw().to_csv(path, index=False)
+
+    with disable_run_logger(), pytest.raises(ValueError, match="Dataset too small"):
+        tf.ingest_data.fn(path)
