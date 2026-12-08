@@ -80,4 +80,4 @@ def test_bad_request_targets_unknown_flow():
     mock_req.assert_called_once()
     method, url = mock_req.call_args.args
     assert method == "GET"
-    assert url.startswith(f"{BASE}/flows/00000000")
+    assert url == f"{BASE}/flows/00000000-0000-0000-0000-000000000000"
