@@ -2,7 +2,7 @@
 
 Run:  python docs/build_report.py [--out PATH/TO/21.docx]
 Inputs : outputs/latest/*.png, outputs/latest/metrics.json, docs/api_samples.json,
-         docs/screenshots/<name>.png (optional; a placeholder box is used when missing)
+         screenshots/<name>.png (optional; a placeholder box is used when missing)
 Output : 21.docx in the repo root unless --out is given
 """
 import argparse
@@ -18,7 +18,7 @@ from docx.shared import Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "outputs" / "latest"
-SHOTS = ROOT / "docs" / "screenshots"
+SHOTS = ROOT / "screenshots"
 GROUP = "21"
 REPO = "https://github.com/jjayakrishnan/telco-churn-prefect"
 VIDEO_LINK = "[PASTE GOOGLE DRIVE VIDEO LINK HERE]"
@@ -117,12 +117,12 @@ def figure(path, caption, width=6.3):
 
 
 def screenshot(name, caption, width=6.3):
-    """Insert docs/screenshots/<name>.png, or a clearly marked placeholder to be replaced."""
+    """Insert screenshots/<name>.png, or a clearly marked placeholder to be replaced."""
     path = SHOTS / f"{name}.png"
     if path.exists():
         figure(path, caption, width)
     else:
-        placeholder(f"SCREENSHOT TO ADD: {caption}  (save as docs/screenshots/{name}.png)")
+        placeholder(f"SCREENSHOT TO ADD: {caption}  (save as screenshots/{name}.png)")
         c = p(caption, italic=True)
         c.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
