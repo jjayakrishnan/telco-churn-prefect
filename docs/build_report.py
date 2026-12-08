@@ -362,11 +362,35 @@ screenshot("bruno_401", "Figure 18: Negative test with an invalid key returning 
 
 # --------------------------------------------------------------------------- #
 h("8. Contribution of each group member")
-p("To be completed by the group before submission. List only the work each member actually did.", italic=True)
+CONTRIBUTIONS = {
+    "nileshlohar": (
+        "Exploratory analysis. Added the eda-churn-by-segment Prefect task (churn rate by PaymentMethod and "
+        "InternetService, saved as a bar chart) and wired it into the flow. Wrote the EDA notes (docs/eda_notes.md) "
+        "in his own words. Found that churn is concentrated in electronic-check payers (45.3%) and "
+        "fiber-optic customers (41.9%)."
+    ),
+    "jjayakrishnan": (
+        "Project lead and integration. Built the base pipeline, Streamlit API page and Bruno collection. "
+        "Deployed the flow to Prefect Cloud on a 120-second schedule, deployed the Streamlit application, "
+        "captured the Prefect Cloud and Streamlit screenshots, reviewed and merged the group's pull requests, "
+        "built this report and recorded the video together with the group."
+    ),
+    "mesnaveen": (
+        "Ingestion and pre-processing. Wrote ten unit tests for ingestion and pre-processing (blank TotalCharges "
+        "imputation, missing-value report, median value, min-max scaling, rejection of datasets under 1,000 rows, "
+        "input not modified, and more) and the pre-processing notes (docs/preprocessing_notes.md)."
+    ),
+    "mudrasamey": (
+        "API testing and quality assurance. Wrote five mocked unit tests for the Prefect API client, ran the "
+        "Bruno requests against the live workspace and captured the evidence screenshots (health, deployments, "
+        "runs, 404 and 401), and checked the report against the code and the sampled API responses "
+        "(docs/REPORT_REVIEW.md)."
+    ),
+}
 table(
     ["Member", "GitHub", "Contribution"],
-    [(n, g, "[TO BE FILLED BY THE GROUP]") for n, g in MEMBERS],
-    widths=[2.4, 1.2, 2.8],
+    [(n, g, CONTRIBUTIONS[g]) for n, g in MEMBERS],
+    widths=[1.6, 1.0, 3.8],
 )
 
 h("9. Tools and AI assistance")
