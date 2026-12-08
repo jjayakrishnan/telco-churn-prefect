@@ -200,7 +200,7 @@ p(
 h("3. Architecture")
 p(
     "The pipeline is a single Prefect flow made of tasks. A deployment runs it every 120 seconds from a "
-    "worker process; Prefect Cloud stores the run history, logs and artifacts and shows them on its dashboard. "
+    "local process started with Prefect's serve() (no work pool or worker is needed); Prefect Cloud stores the run history, logs and artifacts and shows them on its dashboard. "
     "A Streamlit application, hosted on Streamlit Community Cloud, calls the Prefect Cloud REST API to display "
     "the application details."
 )
@@ -209,7 +209,8 @@ code(
     "      |\n"
     "      v\n"
     "[ingest-data] -> [preprocess-data] -> [eda-correlation] -> [eda-binning-encoding]\n"
-    "                                          -> [eda-feature-importance] -> [eda-visualisations] -> [publish-summary]\n"
+    "                                          -> [eda-feature-importance] -> [eda-visualisations]\n"
+    "                                          -> [eda-churn-by-segment] -> [publish-summary]\n"
     "      |   (flow: telco-churn-pipeline, deployment: telco-churn-every-2-min, interval 120 s)\n"
     "      v\n"
     "Prefect Cloud (runs, logs, artifacts, dashboard)  <---- REST API ---->  Streamlit app / Bruno"
@@ -224,7 +225,7 @@ bullets(
         "Data types are listed for all 21 columns. TotalCharges is read as text, so it is converted to numeric; "
         "blank entries (new customers) become missing values.",
         "Missing-value check: 11 missing values, all in TotalCharges, before imputation; 0 after.",
-        "Imputation: the numeric column is filled with its median (1397.47).",
+        "Imputation: the missing TotalCharges values are filled with the column median (1397.47).",
         "Normalisation: tenure, MonthlyCharges and TotalCharges are min-max scaled to the range [0, 1] "
         "(verified min 0.0 and max 1.0 in the log).",
     ]
@@ -286,7 +287,8 @@ bullets(
         "Every task logs through the Prefect run logger; run state, duration and logs are stored in Prefect Cloud.",
         "The flow publishes three artifacts to the dashboard on every run: a markdown run report, a feature-importance "
         "table and a summary-statistics table.",
-        f"Each run completes in about 5 seconds (last measured pipeline runtime {metrics['runtime_seconds']} s locally).",
+        f"Each run completes in about 5 to 6 seconds in Prefect Cloud (all 8 tasks). The runtime recorded inside the flow "
+        f"({metrics['runtime_seconds']} s in the last local run) stops the timer before the final publish-summary task, so it is slightly lower.",
     ]
 )
 screenshot("dashboard_runs", "Figure 7: Prefect Cloud dashboard showing runs every 2 minutes")
@@ -329,9 +331,10 @@ screenshot("streamlit_runs", "Figure 13: Streamlit application, recent runs, log
 
 h("7.3 API testing and documentation (3.3)", 2)
 p(
-    "The APIs were tested with Bruno (an API client). The collection in the repository (bruno/) has eight "
+    "The APIs were tested with Bruno (an API client). The collection in the repository (bruno/telco-churn-prefect-api/) has eight "
     "requests, each with a status-code assertion. The same calls were also executed from Python while "
-    "building the application; the table below lists the results captured from the live workspace."
+    "building the application; the table below lists the results captured from the live workspace. "
+    "The table has nine rows because it also includes the invalid-API-key test (401)."
 )
 rows = []
 for sm in samples:
@@ -339,7 +342,7 @@ for sm in samples:
         sm["name"], "200 OK"
     )
     ok = "PASS" if str(sm["status"]) == expected.split()[0] else "FAIL"
-    rows.append((sm["name"], f"{sm['method']} {sm['path'][:38]}", expected, sm["status"], f"{sm['elapsed_ms']} ms", ok))
+    rows.append((sm["name"], f"{sm['method']} {sm['path']}", expected, sm["status"], f"{sm['elapsed_ms']} ms", ok))
 table(["Test", "Request", "Expected", "Actual", "Time", "Result"], rows, widths=[1.6, 2.1, 0.9, 0.5, 0.6, 0.5])
 
 pick = {s["name"]: s for s in samples}
@@ -369,7 +372,7 @@ table(
 h("9. Tools and AI assistance")
 p(
     "Tools: Python 3.14, Prefect 3 (Prefect Cloud), pandas, scikit-learn, scipy, matplotlib, seaborn, "
-    "Streamlit, Bruno, GitHub. The pipeline and application code was written with the assistance of an AI "
+    "Streamlit, Bruno, GitHub. The pipeline and application code were written with the assistance of an AI "
     "coding assistant (Claude) and reviewed, run and deployed by the group."
 )
 
