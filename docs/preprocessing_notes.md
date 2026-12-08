@@ -1,10 +1,9 @@
 # Preprocessing notes
-
-- The raw CSV stores `TotalCharges` as text, so the task converts it to numbers; blank strings become missing values.
-- The supplied dataset contains 11 blank `TotalCharges` entries, which are visible as missing after conversion.
-- Before filling values, the task logs the columns with missing data and their counts.
-- Missing numeric values are filled with that column's median, which is less affected by unusually high or low charges than the mean.
-- The task logs the remaining missing-value count after imputation.
-- It keeps the cleaned values in their original units and makes a separate normalized copy.
-- Min-max normalization scales `tenure`, `MonthlyCharges`, and `TotalCharges` so each column ranges from 0 to 1.
-- This makes the three numeric features easier to compare while preserving their relative ordering.
+- The raw CSV stores `TotalCharges` as text; conversion turns blank strings into missing values.
+- The full dataset has 11 blank `TotalCharges` entries; the test fixture has one and checks the pre-imputation report.
+- The task logs missing-value counts before filling them so the data issue is visible.
+- It fills missing numeric values with each column's median, which is less affected by extreme charges than the mean.
+- Tests check that the fixture's blank charge receives the median and that no missing values remain afterward.
+- The cleaned data keeps its original units; normalization is applied to a separate copy.
+- Min-max scaling maps `tenure`, `MonthlyCharges`, and `TotalCharges` to the 0-to-1 range, which makes their scales comparable.
+- Ingestion rejects datasets with fewer than 1,000 rows; a test checks this minimum-size rule.
