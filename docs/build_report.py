@@ -34,6 +34,12 @@ MEMBERS = [
     ("S NAVEEN KUMAR", "mesnaveen"),
     ("MUDRAS AMEY N", "mudrasamey"),
 ]
+BITS_IDS = {
+    "nileshlohar": "2025AA05156",
+    "jjayakrishnan": "2025AA05072",
+    "mesnaveen": "2025AA05014",
+    "mudrasamey": "2025AA05442",
+}
 
 metrics = json.loads((OUT / "metrics.json").read_text())
 samples = json.loads((ROOT / "docs" / "api_samples.json").read_text())
@@ -151,7 +157,7 @@ s.alignment = WD_ALIGN_PARAGRAPH.CENTER
 s = p(f"Group {GROUP}")
 s.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-table(["Name", "GitHub"], [(n, g) for n, g in MEMBERS], widths=[4.2, 2.2])
+table(["Name", "BITS ID", "GitHub"], [(n, BITS_IDS[g], g) for n, g in MEMBERS], widths=[3.4, 1.6, 1.4])
 bullets(
     [
         f"Code repository: {REPO}",

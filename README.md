@@ -8,12 +8,12 @@ A cloud-based data science pipeline orchestrated with **Prefect Cloud**, plus a 
 
 ## Team
 
-| Name | GitHub |
-|---|---|
-| LOHAR NILESH CHANDRAKANT MEENA | @nileshlohar |
-| JAYAKRISHNAN J | @jjayakrishnan |
-| S NAVEEN KUMAR | @mesnaveen |
-| MUDRAS AMEY N | @mudrasamey |
+| Name | BITS ID | GitHub |
+|---|---|---|
+| LOHAR NILESH CHANDRAKANT MEENA | 2025AA05156 | @nileshlohar |
+| JAYAKRISHNAN J | 2025AA05072 | @jjayakrishnan |
+| S NAVEEN KUMAR | 2025AA05014 | @mesnaveen |
+| MUDRAS AMEY N | 2025AA05442 | @mudrasamey |
 
 ## Layout
 
