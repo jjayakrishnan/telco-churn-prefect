@@ -157,7 +157,7 @@ s.alignment = WD_ALIGN_PARAGRAPH.CENTER
 s = p(f"Group {GROUP}")
 s.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-table(["Name", "BITS ID", "GitHub"], [(n, BITS_IDS[g], g) for n, g in MEMBERS], widths=[3.4, 1.6, 1.4])
+table(["Name", "BITS ID"], [(n, BITS_IDS[g]) for n, g in MEMBERS], widths=[4.0, 2.4])
 bullets(
     [
         f"Code repository: {REPO}",
@@ -388,9 +388,9 @@ CONTRIBUTIONS = {
     ),
 }
 table(
-    ["Member", "GitHub", "Contribution"],
-    [(n, g, CONTRIBUTIONS[g]) for n, g in MEMBERS],
-    widths=[1.6, 1.0, 3.8],
+    ["Member", "BITS ID", "Contribution"],
+    [(n, BITS_IDS[g], CONTRIBUTIONS[g]) for n, g in MEMBERS],
+    widths=[1.6, 1.1, 3.7],
 )
 
 h("9. Tools and AI assistance")
