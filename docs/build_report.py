@@ -204,16 +204,10 @@ p(
     "A Streamlit application, hosted on Streamlit Community Cloud, calls the Prefect Cloud REST API to display "
     "the application details."
 )
-code(
-    "Kaggle / IBM CSV\n"
-    "      |\n"
-    "      v\n"
-    "[ingest-data] -> [preprocess-data] -> [eda-correlation] -> [eda-binning-encoding]\n"
-    "                                          -> [eda-feature-importance] -> [eda-visualisations]\n"
-    "                                          -> [eda-churn-by-segment] -> [publish-summary]\n"
-    "      |   (flow: telco-churn-pipeline, deployment: telco-churn-every-2-min, interval 120 s)\n"
-    "      v\n"
-    "Prefect Cloud (runs, logs, artifacts, dashboard)  <---- REST API ---->  Streamlit app / Bruno"
+figure(
+    ROOT / "docs" / "diagrams" / "architecture.png",
+    "Architecture of the Telco churn pipeline: the 8-task flow, its 120 s deployment, Prefect Cloud and the API clients",
+    width=4.6,
 )
 
 # --------------------------------------------------------------------------- #
