@@ -1,0 +1,26 @@
+%%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 45, "padding": 14, "wrappingWidth": 600}, "themeVariables": {"fontSize": "24px"}}}%%
+flowchart TB
+    SRC[("<b>Data source</b><br/>IBM Telco Churn CSV<br/>7,043 rows x 21 columns")]
+    DEP{{"<b>Deployment</b><br/>telco-churn-every-2-min<br/>runs every 120 s"}}
+
+    FLOW["<b>Flow: telco-churn-pipeline</b> (8 tasks, run in this order)<br/><br/>1. ingest-data<br/>2. preprocess-data<br/>3. eda-correlation<br/>4. eda-binning-encoding<br/>5. eda-feature-importance<br/>6. eda-visualisations<br/>7. eda-churn-by-segment<br/>8. publish-summary"]
+
+    CLOUD[("<b>Prefect Cloud</b><br/>run history, logs, artifacts,<br/>dashboard, REST API")]
+
+    ST["<b>Streamlit app</b><br/>(Streamlit Community Cloud)"]
+    BR["<b>Bruno</b><br/>(8 API requests)"]
+
+    SRC -- "read CSV" --> FLOW
+    DEP -- "starts a run" --> FLOW
+    FLOW -- "state, logs, artifacts" --> CLOUD
+    CLOUD <-- "REST API<br/>HTTPS + Bearer key" --> ST
+    CLOUD <-- "REST API<br/>HTTPS + Bearer key" --> BR
+
+    classDef src fill:#fff4d6,stroke:#b8860b,stroke-width:2px,color:#222
+    classDef task fill:#e3f0ff,stroke:#2b6cb0,stroke-width:2px,color:#222
+    classDef cloud fill:#eaf7ee,stroke:#2f855a,stroke-width:2px,color:#222
+    classDef client fill:#f3e8ff,stroke:#6b46c1,stroke-width:2px,color:#222
+    class SRC src
+    class FLOW,DEP task
+    class CLOUD cloud
+    class ST,BR client
