@@ -21,7 +21,7 @@ OUT = ROOT / "outputs" / "latest"
 SHOTS = ROOT / "screenshots"
 GROUP = "21"
 REPO = "https://github.com/jjayakrishnan/telco-churn-prefect"
-VIDEO_LINK = "[PASTE GOOGLE DRIVE VIDEO LINK HERE]"
+VIDEO_LINK = "https://drive.google.com/file/d/1S9klXftQOyez-DBFsbPOPUJuvztI3TCv/view?usp=drive_link"
 DASHBOARD = (
     "https://app.prefect.cloud/account/43627c2f-e000-4952-9d09-4fefe05f9905/"
     "workspace/7051e4f9-e91a-4f2b-8c8e-38fbd28135bd/deployments"
